@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>📊 Weather Graph</h2>
+
+<canvas id="chart"></canvas>
+
+<script>
+var ctx = document.getElementById('chart').getContext('2d');
+
+new Chart(ctx, {
+ type: 'line',
+ data: {
+  labels: [{% for h in history %}"{{h.time}}",{% endfor %}],
+  datasets: [{
+   label: 'Temperature',
+   data: [{% for h in history %}{{h.temp}},{% endfor %}],
+   tension: 0.4
+  }]
+ }
+});
+</script>
+
+{% endblock %}

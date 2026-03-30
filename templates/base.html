@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rainfall App</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background:#0f2027;
+    color:white;
+    text-align:center;
+}
+
+.navbar {
+    background:#111;
+    padding:15px;
+}
+
+.navbar a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container {
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/">🏠 Home</a>
+    <a href="/graph">📊 Graph</a>
+    <a href="/download">📄 Download Report</a>
+</div>
+
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

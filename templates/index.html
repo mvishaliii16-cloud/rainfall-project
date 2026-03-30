@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rainfall Prediction</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    text-align: center;
+    background: #0f2027;
+    color: white;
+    font-family: Arial;
+}
+
+.container {
+    background: rgba(0,0,0,0.6);
+    padding:20px;
+    border-radius:15px;
+    width:90%;
+    max-width:400px;
+    margin:auto;
+}
+
+input, select, button {
+    width:90%;
+    padding:10px;
+    margin:8px;
+    border-radius:8px;
+    border:none;
+}
+
+#chatbox {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 250px;
+    background: white;
+    color: black;
+    border-radius: 10px;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🌧 Rainfall Prediction System</h2>
+
+<div class="container">
+
+<form action="/predict" method="post">
+
+<select name="city">
+<option>Chennai</option>
+<option>Madurai</option>
+<option>Coimbatore</option>
+<option>Trichy</option>
+</select>
+
+<input type="number" name="temp" placeholder="Temperature">
+<input type="number" name="humidity" placeholder="Humidity">
+<input type="number" name="wind" placeholder="Wind Speed">
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if prediction %}
+<p>🌧 {{ prediction }}</p>
+<p>Probability: {{ rain_percent }}%</p>
+<p>📊 Accuracy: {{ accuracy }}%</p>
+{% endif %}
+
+<!-- 📈 LINE GRAPH -->
+<h3>📈 Temperature Trend</h3>
+<canvas id="lineChart"></canvas>
+
+<!-- 🗂 HISTORY -->
+<h3>🗂 History</h3>
+<ul>
+{% for h in history %}
+<li>🌡 {{h.temp}} | 💧 {{h.humidity}} | 💨 {{h.wind}} → 🌧 {{h.rain}}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+<!-- Chatbot -->
+<div id="chatbox">
+<input id="msg" placeholder="Ask me...">
+<button onclick="sendMsg()">Send</button>
+<p id="reply"></p>
+</div>
+
+<script>
+
+// 📈 Line Chart
+var ctx = document.getElementById('lineChart').getContext('2d');
+
+new Chart(ctx, {
+ type: 'line',
+ data: {
+  labels: [{% for h in history %}"{{loop.index}}",{% endfor %}],
+  datasets: [{
+   label: 'Temperature',
+   data: [{% for h in history %}{{h.temp}},{% endfor %}],
+   tension: 0.4
+  }]
+ },
+ options: { responsive: true }
+});
+
+// Chatbot
+function sendMsg(){
+ let msg = document.getElementById("msg").value;
+
+ fetch('/chat',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({message:msg})
+ })
+ .then(res=>res.json())
+ .then(data=>{
+  document.getElementById("reply").innerText = data.reply;
+ });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>🌧 Rainfall Prediction</h2>
+
+<form action="/predict" method="post">
+<input type="number" name="temp" placeholder="Temperature" required>
+<input type="number" name="humidity" placeholder="Humidity" required>
+<input type="number" name="wind" placeholder="Wind Speed" required>
+<button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+<h3>Result: {{prediction}}</h3>
+<p>📊 Accuracy: {{accuracy}}%</p>
+{% endif %}
+
+<h3>🗂 History</h3>
+<ul>
+{% for h in history %}
+<li>
+📅 {{h.date}} ⏰ {{h.time}} |
+🌡 {{h.temp}} | 💧 {{h.humidity}} | 💨 {{h.wind}} → 🌧 {{h.rain}}
+</li>
+{% endfor %}
+</ul>
+
+{% endblock %}
